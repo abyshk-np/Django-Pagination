@@ -1,104 +1,108 @@
+# Django Pagination Project
 
-# Django Pagination Example
+A simple Django project demonstrating how to implement pagination using Django’s built-in `Paginator`.
 
-This project demonstrates a simple implementation of pagination in Django using a `Post` model and SQLite database.
+---
 
-## Features
+##  Features
 
-* Display list of posts with pagination
-* Navigate using First, Previous, Next, and Last buttons
-* Highlight current page number
-* Simple UI using HTML and CSS
+* Display posts with pagination
+* 3 posts per page
+* Next / Previous navigation
+* Clean and minimal structure
 
-## Model
+---
 
-```python
-from django.db import models
+##  How It Works
 
-class Post(models.Model):
-    title = models.CharField(max_length=200)
-    content = models.TextField()
+This project uses Django's `Paginator` to split database records into multiple pages.
 
-    def __str__(self):
-        return self.title
+Example:
+
+* `/ ?page=1` → first 3 posts
+* `/ ?page=2` → next 3 posts
+
+---
+
+##  Project Structure
+
+```
+project/
+│── app/
+│   ├── models.py
+│   ├── views.py
+│   ├── templates/
+│   │   └── post_list.html
+│── manage.py
+│── requirements.txt
 ```
 
-## Setup
+---
 
-1. Clone the repository
+##  Setup Instructions
 
-```bash
-git clone <your-repo-link>
-cd <project-folder>
+### 1. Clone repo
+
+```
+git clone https://github.com/abyshk-np/Django-Pagination.git
+cd PAGI
 ```
 
-2. Create virtual environment and activate it
+### 2. Create virtual environment
 
-```bash
+```
 python -m venv env
 env\Scripts\activate
 ```
 
-3. Install dependencies
+### 3. Install dependencies
 
-```bash
-pip install django
+```
+pip install -r requirements.txt
 ```
 
-4. Run migrations
+### 4. Run migrations
 
-```bash
-python manage.py makemigrations
+```
 python manage.py migrate
 ```
 
-5. Create superuser (optional)
+### 5. Run server
 
-```bash
-python manage.py createsuperuser
 ```
-
-6. Run server
-
-```bash
 python manage.py runserver
 ```
 
-## Usage
+---
 
-* Open browser and go to:
+##  Usage
+
+Open:
 
 ```
-http://127.0.0.1:8000/
+http://127.0.0.1:8000
 ```
 
-* Add sample data using:
+---
 
-```bash
-python manage.py shell
-```
+##  Screenshots
 
-```python
-from yourapp.models import Post
-Post.objects.create(title="Apple", content="120/kg")
-```
+![](https://github.com/abyshk-np/Django-Pagination/blob/main/PAGI/APP1/image/Screenshot%202026-04-20%20190806.png)
 
-* Pagination will automatically divide posts into pages.
+![](ttps://github.com/abyshk-np/Django-Pagination/blob/main/PAGI/APP1/image/Screenshot%202026-04-20%20190814.png)
 
-## Pagination Logic
+![](https://github.com/abyshk-np/Django-Pagination/blob/main/PAGI/APP1/image/Screenshot%202026-04-20%20190820.png)
 
-* Uses Django `Paginator`
-* Displays limited posts per page
-* Provides navigation links
-* Highlights current page
+![](https://github.com/abyshk-np/Django-Pagination/blob/main/PAGI/APP1/image/Screenshot%202026-04-20%20190830.png)
 
-## Technologies Used
+---
 
-* Django
-* HTML
-* CSS
-* SQLite
+##  Notes
 
-## License
 
-This project is for learning purposes.
+* Uses Django Paginator
+* Easily customizable page size in views
+
+---
+
+
